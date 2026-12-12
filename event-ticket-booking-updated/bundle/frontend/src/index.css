@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-mist font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-pine; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-ink text-white hover:bg-pine; }
+  .btn-stub { @apply btn bg-stub text-ink hover:brightness-95; }
+  .btn-ghost { @apply btn border border-line bg-white text-ink hover:bg-mist; }
+  .btn-danger { @apply btn bg-danger text-white hover:brightness-110; }
+  .field { @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm placeholder:text-muted/70; }
+  .label { @apply mb-1 block text-sm font-medium text-ink; }
+
+  /* A ticket: main body plus a stub, split by a perforated line with punched-out notches. */
+  .ticket { @apply relative grid overflow-hidden rounded-2xl border border-line bg-white md:grid-cols-[1fr_13rem]; }
+  .ticket-stub { @apply relative flex flex-col justify-between gap-3 border-t-2 border-dashed border-line bg-white p-5 md:border-l-2 md:border-t-0; }
+  .ticket-stub::before, .ticket-stub::after {
+    content: ''; position: absolute; width: 1rem; height: 1rem; border-radius: 9999px;
+    border: 1px solid theme('colors.line'); background: theme('colors.mist');
+  }
+  /* Narrow screens: stub sits below, notches on the left and right ends of the perforation. */
+  .ticket-stub::before { left: -0.5rem; top: -0.5rem; }
+  .ticket-stub::after { right: -0.5rem; top: -0.5rem; }
+  /* Wide screens: stub sits to the right, notches at the top and bottom of the perforation. */
+  @media (min-width: 768px) {
+    .ticket-stub::before { left: -0.5rem; top: -0.5rem; }
+    .ticket-stub::after { left: -0.5rem; right: auto; top: auto; bottom: -0.5rem; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
